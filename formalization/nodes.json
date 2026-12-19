@@ -1,0 +1,300 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:adamson-a156834:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "b2b6c1913b78ef70fb72582e1f312c0c1fa7010d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b2b6c1913b78ef70fb72582e1f312c0c1fa7010d/D5/S3/Arith/Divisors/AdamsonA156834PrimeEquality.lean"
+      },
+      "lineage": "collected:adamson-a156834:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "adamson-a156834",
+      "scope": "in_scope",
+      "statement": "For every positive integer $n$,\n\\[\n b(n)-a(n)\\ \\ge\\ S(n)-\\tau(n)\\ \\ge\\ 0.\n\\]\nThe first inequality is an equality exactly when $n$ has at most two\nprime factors counted with multiplicity. The second is an equality exactly\nwhen $n=1$ or $n$ is prime. If $n=1$ or $n$ is prime then\n$a(n)=b(n)=n$. Otherwise $n<a(n)<b(n)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A sharp comparison extending thatnealpatel's proofs of Adamson's prime criteria",
+      "toolchain": null,
+      "version": 2,
+      "work": "adamson-a156834"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:adamson-a156834:2:s2",
+      "kind": "paper",
+      "label": "Lemma",
+      "lean_source": {
+        "revision": "b2b6c1913b78ef70fb72582e1f312c0c1fa7010d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b2b6c1913b78ef70fb72582e1f312c0c1fa7010d/D5/S3/Arith/Divisors/AdamsonA156834PrimeEquality.lean"
+      },
+      "lineage": "collected:adamson-a156834:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "adamson-a156834",
+      "scope": "in_scope",
+      "statement": "If $g,r>1$ and $d\\ge1$, then\n\\[\n P_{dg}(r)\\ge P_d(r)+P_g(r)+(d-1)(g-1).\n\\]\nThe added term is sharp when $r=2$. In particular,\n$P_{dg}(r)\\ge P_d(r)+P_g(r)$, with equality exactly for $d=1$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A sharp comparison extending thatnealpatel's proofs of Adamson's prime criteria",
+      "toolchain": null,
+      "version": 2,
+      "work": "adamson-a156834"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:adamson-a156834:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "b2b6c1913b78ef70fb72582e1f312c0c1fa7010d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b2b6c1913b78ef70fb72582e1f312c0c1fa7010d/D5/S3/Arith/Divisors/AdamsonA156834PrimeEquality.lean"
+      },
+      "lineage": "collected:adamson-a156834:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "adamson-a156834",
+      "scope": "in_scope",
+      "statement": "Let $h$ be a real-valued function on the positive integers such that\n$h(d)\\ge h(1)=c>0$ for all $d$, and put $F(n)=\\sum_{d\\mid n}h(d)$.\nThen, for every positive $n$,\n\\[\n (MTF)(n)-(Th)(n)\\ge c\\bigl(S(n)-\\tau(n)\\bigr).\n\\]\nEquality holds exactly when $n$ has at most two prime factors counted with\nmultiplicity. At $n=1$ and at primes both $(Th)(n)$ and $(MTF)(n)$ equal\n$F(n)$; at every composite $n$,\n\\[\n F(n)<(Th)(n)<(MTF)(n).\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A sharp comparison extending thatnealpatel's proofs of Adamson's prime criteria",
+      "toolchain": null,
+      "version": 2,
+      "work": "adamson-a156834"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:adamson-a156834:2:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "b2b6c1913b78ef70fb72582e1f312c0c1fa7010d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b2b6c1913b78ef70fb72582e1f312c0c1fa7010d/D5/S3/Arith/Divisors/AdamsonA156834PrimeEquality.lean"
+      },
+      "lineage": "collected:adamson-a156834:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "adamson-a156834",
+      "scope": "in_scope",
+      "statement": "For an integer $s\\ge1$, let $J_s(d)$ count the tuples\n$(x_1,\\ldots,x_s)\\in\\{1,\\ldots,d\\}^s$ with\n$\\gcd(x_1,\\ldots,x_s,d)=1$. Put $I_s(n)=n^s$,\n$a_s=TJ_s$ and $b_s=MTI_s$. For $n>1$, each of\n$a_s(n)=n^s$ and $b_s(n)=n^s$ holds exactly when $n$ is prime.\nMoreover $b_s-a_s\\ge S-\\tau$, with equality exactly at integers\nhaving at most two prime factors counted with multiplicity.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A sharp comparison extending thatnealpatel's proofs of Adamson's prime criteria",
+      "toolchain": null,
+      "version": 2,
+      "work": "adamson-a156834"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:adamson-a156834:2:s5",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "b2b6c1913b78ef70fb72582e1f312c0c1fa7010d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b2b6c1913b78ef70fb72582e1f312c0c1fa7010d/D5/S3/Arith/Divisors/AdamsonA156834PrimeEquality.lean"
+      },
+      "lineage": "collected:adamson-a156834:s5",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "adamson-a156834",
+      "scope": "in_scope",
+      "statement": "For positive $n$, $S(n)=2$ exactly when $n$ is prime. The sequence\n$R(n)=\\sum_{d\\mid n}S(d)$, recorded as A156838, equals $3$ exactly at\nprimes. Its M\\\"obius transform is $S$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A sharp comparison extending thatnealpatel's proofs of Adamson's prime criteria",
+      "toolchain": null,
+      "version": 2,
+      "work": "adamson-a156834"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s6",
+      "contributor": null,
+      "identity": "collected:adamson-a156834:2:s6",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "b2b6c1913b78ef70fb72582e1f312c0c1fa7010d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b2b6c1913b78ef70fb72582e1f312c0c1fa7010d/D5/S3/Arith/Divisors/AdamsonA156834PrimeEquality.lean"
+      },
+      "lineage": "collected:adamson-a156834:s6",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "adamson-a156834",
+      "scope": "in_scope",
+      "statement": "The rows of A145352 sum to $b(n)$. A156839 has row sum $b(n)$ as well,\nand, for $n>1$, its $n$th row consists entirely of ones exactly when\n$n$ is prime. The diagonal primitive count $P_n(n)$ is A332470.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A sharp comparison extending thatnealpatel's proofs of Adamson's prime criteria",
+      "toolchain": null,
+      "version": 2,
+      "work": "adamson-a156834"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s7",
+      "contributor": null,
+      "identity": "collected:adamson-a156834:2:s7",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "b2b6c1913b78ef70fb72582e1f312c0c1fa7010d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b2b6c1913b78ef70fb72582e1f312c0c1fa7010d/D5/S3/Arith/Divisors/AdamsonA156834PrimeEquality.lean"
+      },
+      "lineage": "collected:adamson-a156834:s7",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "adamson-a156834",
+      "scope": "in_scope",
+      "statement": "The number $S(n)$ counts monotone lattice paths from $(1,1)$ to an\ninteger point on $xy=n$, using unit steps to the right or upward.\nSet $S(0)=0$ and $B(n)=\\sum_{k=0}^n\\binom{n}{k}S(k)$. Then, as formal\npower series,\n\\[\n \\sum_{n\\ge0}B(n)x^n=\n \\frac{1}{1-x}\\sum_{d\\ge1}\n \\left(\\frac{x/(1-x)}{1-(x/(1-x))^d}\\right)^d.\n\\]\nIn particular $B(0),\\ldots,B(11)$ are\n$0,1,4,11,28,67,156,359,818,1847,4146,9275$, as recorded in A157019.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A sharp comparison extending thatnealpatel's proofs of Adamson's prime criteria",
+      "toolchain": null,
+      "version": 2,
+      "work": "adamson-a156834"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s8",
+      "contributor": null,
+      "identity": "collected:adamson-a156834:2:s8",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "b2b6c1913b78ef70fb72582e1f312c0c1fa7010d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b2b6c1913b78ef70fb72582e1f312c0c1fa7010d/D5/S3/Arith/Divisors/AdamsonA156834PrimeEquality.lean"
+      },
+      "lineage": "collected:adamson-a156834:s8",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "adamson-a156834",
+      "scope": "in_scope",
+      "statement": "For $n\\ge2$ we have\n\\[\n 0\\le G(n)-\\binom{2n-2}{n-1}\n \\le(n-1)2^{\\,n+\\lfloor n/2\\rfloor-2}.\n\\]\nConsequently $G(n)\\sim 4^{n-1}/\\sqrt{\\pi n}$, as recorded by\nV.~Kotesovec in A343553 (Formula, 23 May 2021).",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A sharp comparison extending thatnealpatel's proofs of Adamson's prime criteria",
+      "toolchain": null,
+      "version": 2,
+      "work": "adamson-a156834"
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A sharp comparison extending thatnealpatel's proofs of Adamson's prime criteria},pdfauthor={Haobo Ma and Wenlin Zhang},pdfsubject={Divisor sums and prime indices, CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A sharp comparison extending thatnealpatel's\\proofs of Adamson's prime criteria}
+\author{Haobo Ma\textsuperscript{1}\qquad Wenlin Zhang\textsuperscript{2,1}\\[4pt]
+\small \textsuperscript{1}ChronoAI Pte Ltd, Singapore\\
+\small \textsuperscript{2}National University of Singapore, Singapore}
+\date{16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Extending \texttt{thatnealpatel}'s proofs released on 23 October 2026,
+we give a gcd-tuple proof of Adamson's conjectures in the Comments of
+OEIS A156834 (rev.~20) and A156833 (rev.~11): for $n>1$, each sequence
+equals $n$ exactly at primes.
+Their difference is at least $\mathrm{A157019}(n)-\tau(n)$, where $\tau$
+counts divisors, with equality exactly when $n$ has at most two prime
+factors counted with multiplicity. At composites,
+$n<\mathrm{A156834}(n)<\mathrm{A156833}(n)$.
+The comparison extends to divisor sums of weights $h(d)\ge h(1)>0$
+and to all positive integral powers of the index.
+\end{abstract}
+
+\section{Two orders of multiplication}
+
+Adamson's two conjectures \cite{adamson}, proved in the public sources of
+\texttt{thatnealpatel} \cite{patela,patelb}, concern the same pair of matrices
+multiplied in opposite orders. We prove a sharp lower bound for the difference
+and characterize equality. At every composite index, applying M\"obius
+inversion last gives the larger value. The argument applies to arbitrary
+positive divisor weights bounded below by their value at one.
+
+Write $I(n)=n$ for $n\ge1$. Let $\mu$ be the M\"obius function and $\varphi$
+Euler's totient, with $\mu(1)=\varphi(1)=1$. For positive integers $d,q$
+and a sequence $f$ put
+\[
+ (Mf)(n)=\sum_{d\mid n}\mu(n/d)f(d),\qquad
+ (Tf)(n)=\sum_{dq=n}C_d(q)f(d),\qquad
+ C_d(q)=\binom{d+q-2}{d-1}.
+\]
+We sum over ordered factorizations into positive integers. The matrices $M,T$ are
+A054525 and A156348 \cite{matrices}. The formula for the Eratosthenes--Pascal
+triangle $T$ also appears in el Abdalaoui, Dahmoune and Ziadi
+\cite[Prop.~6, p.~11]{ep}. They observe that a prime row sums to two
+\cite[proof of Prop.~8, p.~15]{ep}. The signed coefficients of $M$ make a
+direct comparison of the two products less immediate.
+The earlier proof of the reversed product expands a rising factorial in
+Jordan totients \cite{patelb}. We instead use primitive multisets, whose
+fixed-length M\"obius formula goes back to Shonhiwa
+\cite[Eq.~(5), p.~69, and its specialization on p.~70]{shonhiwa}; see also
+T\'oth \cite[\S6, Case E, Eqs.~(42)--(43)]{toth}.
+Two disjoint padding maps compare different lengths. This gives the sharp
+difference and the general-weight extension below.
+
+Grouping $1,\ldots,n$ by their gcd with $n$ gives
+$\sum_{d\mid n}\varphi(d)=n$, since exactly $\varphi(d)$ numbers have gcd
+$n/d$. Thus $MI=\varphi$ by M\"obius inversion. In Adamson's order
+A156834, A156833 the two sequences are
+\begin{equation}\label{eq:ab}
+ a(n)=(TMI)(n)=\sum_{dq=n}\varphi(d)C_d(q),\qquad
+ b(n)=(MTI)(n)=\sum_{mdq=n}\mu(m)dC_d(q).
+\end{equation}
+The first sum is Manyama's formula \cite{adamson}. Write
+$S(n)=\sum_{dq=n}C_d(q)$ for the row sum \cite{rows} and $\tau(n)$ for the
+number of positive divisors of $n$.
+
+\begin{theorem}\label{thm:main}
+For every positive integer $n$,
+\[
+ b(n)-a(n)\ \ge\ S(n)-\tau(n)\ \ge\ 0.
+\]
+The first inequality is an equality exactly when $n$ has at most two
+prime factors counted with multiplicity. The second is an equality exactly
+when $n=1$ or $n$ is prime. If $n=1$ or $n$ is prime then
+$a(n)=b(n)=n$. Otherwise $n<a(n)<b(n)$.
+\end{theorem}
+
+\section{Counting by the greatest common divisor}
+
+Subtracting the totient sum from \eqref{eq:ab} gives
+\begin{equation}\label{eq:excess}
+ a(n)-n=\sum_{dq=n}\varphi(d)\bigl(C_d(q)-1\bigr).
+\end{equation}
+The $d-1$ entries preceding the last entry of a tuple
+\[
+ 1\le x_1\le\cdots\le x_d=q
+\]
+form a multiset of size $d-1$ drawn from $1,\ldots,q$. Counting its
+multiplicities by stars and bars gives $C_d(q)$ possibilities. The constant
+tuple always occurs. A second tuple, starting with $1$ and continuing with
+$q$'s, exists if $d,q>1$. If $d=1$ or $q=1$ the tuple is unique.
+Thus \eqref{eq:excess} and $S(n)-\tau(n)=\sum_{dq=n}(C_d(q)-1)$ are
+positive exactly at composite $n$, since $\varphi(d)>0$ for every $d$.
+
+Let $P_d(r)$ count such tuples of length $d$ ending in $r$ whose entries
+have gcd one. In particular $P_d(1)=1$, and $P_1(r)=0$ for $r>1$.
+Dividing every entry by the common gcd $g$ gives a tuple counted by
+$P_d(q/g)$. Conversely, multiplication by $g$ restores that exact gcd. Hence
+\begin{equation}\label{eq:primitive}
+ C_d(q)=\sum_{gr=q}P_d(r),\qquad
+ P_d(r)=\sum_{mq=r}\mu(m)C_d(q).
+\end{equation}
+For $d\ge2$, $P_d(r)$ is the number of $(d-1)$-multisets in
+$\{1,\ldots,r\}$ coprime with $r$; this is precisely T\'oth's
+formula (42), with multiset size $d-1$ \cite{toth}.
+The second identity follows on substitution since $\sum_{m\mid h}\mu(m)$
+is one for $h=1$ and zero otherwise, by inclusion--exclusion over the
+distinct prime divisors of $h$.
+
+Using the first identity for $a$ and the second for $b$, we obtain
+\[
+ a(n)=\sum_{dgr=n}\varphi(d)P_d(r),\qquad
+ b(n)=\sum_{kr=n}kP_k(r)=\sum_{dgr=n}\varphi(d)P_{dg}(r).
+\]
+In the last step we expanded $k=\sum_{d\mid k}\varphi(d)$ and wrote $k=dg$.
+The terms with $g=1$ or $r=1$ cancel, leaving
+\begin{align}
+ b(n)-a(n)&=\sum_{\substack{dgr=n\\g,r>1}}
+     \varphi(d)\bigl(P_{dg}(r)-P_d(r)\bigr),\label{eq:diff}\\
+ S(n)-\tau(n)&=\sum_{\substack{dgr=n\\g,r>1}}P_g(r).\label{eq:row}
+\end{align}
+Indeed, in the row sum expand $C_g(n/g)$ by \eqref{eq:primitive}, subtract
+$P_g(1)=1$ and drop the zero terms $P_1(r)$ for $r>1$.
+
+\begin{lemma}\label{lem:pad}
+If $g,r>1$ and $d\ge1$, then
+\[
+ P_{dg}(r)\ge P_d(r)+P_g(r)+(d-1)(g-1).
+\]
+The added term is sharp when $r=2$. In particular,
+$P_{dg}(r)\ge P_d(r)+P_g(r)$, with equality exactly for $d=1$.
+\end{lemma}
+
+\begin{proof}
+For $d=1$ this follows from $P_1(r)=0$. For $d>1$ we give two injections
+into the tuples counted by $P_{dg}(r)$. Append $dg-d$ copies of $r$ to
+each tuple counted by $P_d(r)$. Prepend $dg-g$ ones to each tuple counted
+by $P_g(r)$. Both operations preserve the order, last entry and gcd, and
+deleting the added entries recovers the input.
+
+The $d$th entry is $r$ in the first image and $1$ in the second, since
+$dg-g\ge d$ for $d,g\ge2$. For every integer $j$ with $d\le j\le dg-g$, the tuple of $j$ ones
+followed by $dg-j$ copies of $r$ lies in neither image. Its $d$th entry
+is $1$, and its last $g$ entries are all $r$, with gcd $r>1$. These
+$(d-1)(g-1)$ tuples are distinct. When $r=2$, every gcd-one tuple
+consists of some ones followed by twos, so $P_k(2)=k-1$; substitution
+gives equality in the stronger bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:pad} and $\varphi(d)\ge1$, each summand in
+\eqref{eq:diff} dominates the corresponding summand in \eqref{eq:row}.
+They agree for $d=1$ and differ strictly for $d>1$. A factorization
+$n=dgr$ with all three factors greater than one exists exactly when
+$n$ has at least three prime factors counted with multiplicity.
+This proves the sharp bound. For $n=1$ or prime, \eqref{eq:diff} is empty
+and \eqref{eq:excess} vanishes. For composite $n$ the strict inequalities
+follow from the positivity of both $S(n)-\tau(n)$ and $a(n)-n$.
+\end{proof}
+
+For instance, at $n=4$ the only triple in \eqref{eq:diff} is $(1,2,2)$,
+and $b(4)-a(4)=6-5=1=S(4)-\tau(4)$. At $n=8$ the triple $(2,2,2)$
+also contributes. The tuple $(1,1,2,2)$ accounts for the extra unit in
+$b(8)-a(8)=24-17=7$, compared with $S(8)-\tau(8)=10-4=6$.
+
+\begin{corollary}\label{cor:weights}
+Let $h$ be a real-valued function on the positive integers such that
+$h(d)\ge h(1)=c>0$ for all $d$, and put $F(n)=\sum_{d\mid n}h(d)$.
+Then, for every positive $n$,
+\[
+ (MTF)(n)-(Th)(n)\ge c\bigl(S(n)-\tau(n)\bigr).
+\]
+Equality holds exactly when $n$ has at most two prime factors counted with
+multiplicity. At $n=1$ and at primes both $(Th)(n)$ and $(MTF)(n)$ equal
+$F(n)$; at every composite $n$,
+\[
+ F(n)<(Th)(n)<(MTF)(n).
+\]
+\end{corollary}
+
+\begin{proof}
+M\"obius inversion gives $MF=h$. The gcd decomposition yields
+\[
+ (Th)(n)=\sum_{dgr=n}h(d)P_d(r),\qquad
+ (MTF)(n)=\sum_{kr=n}F(k)P_k(r)
+         =\sum_{dgr=n}h(d)P_{dg}(r).
+\]
+All sums are finite, so their rearrangement is valid for real weights.
+Cancel $g=1$ and $r=1$ as before and apply Lemma~\ref{lem:pad} and
+$h(d)\ge c$. Each term equals $cP_g(r)$ when $d=1$, and strictly exceeds
+it when $d>1$. This proves the bound and its equality criterion.
+Finally, $(Th)(n)-F(n)=\sum_{dq=n}h(d)(C_d(q)-1)$ is zero at one and
+primes and positive at composites, by the argument for \eqref{eq:excess}.
+The second strict inequality follows from $S(n)>\tau(n)$ at composites.
+\end{proof}
+
+\begin{corollary}\label{cor:powers}
+For an integer $s\ge1$, let $J_s(d)$ count the tuples
+$(x_1,\ldots,x_s)\in\{1,\ldots,d\}^s$ with
+$\gcd(x_1,\ldots,x_s,d)=1$. Put $I_s(n)=n^s$,
+$a_s=TJ_s$ and $b_s=MTI_s$. For $n>1$, each of
+$a_s(n)=n^s$ and $b_s(n)=n^s$ holds exactly when $n$ is prime.
+Moreover $b_s-a_s\ge S-\tau$, with equality exactly at integers
+having at most two prime factors counted with multiplicity.
+\end{corollary}
+
+\begin{proof}
+Sort the $n^s$ tuples in $\{1,\ldots,n\}^s$ by their gcd with $n$.
+Division by that gcd proves $n^s=\sum_{d\mid n}J_s(d)$.
+For $d=1$, $J_s(d)=1$. For any $d$, choosing $x_1$ coprime to $d$
+and all remaining entries arbitrarily gives
+$J_s(d)\ge\varphi(d)d^{s-1}\ge1$.
+Corollary~\ref{cor:weights} applies with $c=1$. When $s=1$,
+$J_1=\varphi$, so this includes Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Related formulas}
+
+The row sums of A157030 give $a$ as stated by Adamson \cite{adamson}.
+Indeed, that triangle is $T$ times the coprimality matrix A054521
+\cite{products}, whose $d$th row has sum $\varphi(d)$ and first entry one.
+The first column of A157030 is therefore $S$. Similarly, weighting
+column $d$ of $T$ by $d$ gives A157497, with row sums $TI$ (A157020).
+For any weights $f$ the corresponding generating function is
+\[
+ \sum_{n\ge1}(Tf)(n)x^n
+   =\sum_{d\ge1} f(d)\left(\frac{x}{1-x^d}\right)^d.
+\]
+The coefficient of $x^{dq}$ in $x^d(1-x^d)^{-d}$ is $C_d(q)$ by the binomial
+series. Only finitely many columns contribute to each coefficient.
+This gives the formulas for $a$, $S$ and $TI$ in \cite{adamson,rows}
+by taking $f=\varphi$, $f=1$ and $f=I$, respectively. \begin{corollary}\label{cor:rows}
+For positive $n$, $S(n)=2$ exactly when $n$ is prime. The sequence
+$R(n)=\sum_{d\mid n}S(d)$, recorded as A156838, equals $3$ exactly at
+primes. Its M\"obius transform is $S$.
+\end{corollary}
+
+\begin{proof}
+We have $S(1)=1$. A prime row has just its two endpoints, and a composite
+row has a positive interior entry as well, so $S(n)>\tau(n)\ge3$ there.
+Thus $R(1)=1$, $R(p)=1+2=3$ for prime $p$, and
+$R(n)\ge S(1)+S(n)>3$ for composite $n$. Summing the rows of
+A156837, whose defining matrix is the divisor-sum matrix A051731 times
+$T$, gives $R$ \cite{transforms}. Its first column is $\tau$, since the first
+column of $T$ is one. M\"obius inversion gives $MR=S$.
+\end{proof}
+
+The Crossrefs line of A157019 (rev.~33) calls A156838 its
+``Mobius transform.'' The recorded matrix definition instead gives the
+divisor-sum transform above: already $R(2)=3$, whereas
+$(MS)(2)=S(2)-S(1)=1$. The prime criteria in both entries are consistent
+with this corrected transform direction.
+Ollerton's gcd-sum formulas for $S$ (A157019, Formula, 19 May 2021)
+follow by grouping $1\le k\le n$ according to $d=\gcd(n,k)$:
+\[
+ \sum_{k=1}^n\frac{C_{\gcd(n,k)}(n/\gcd(n,k))}
+ {\varphi(n/\gcd(n,k))}=\sum_{d\mid n}C_d(n/d)=S(n).
+\]
+There are exactly $\varphi(n/d)$ integers in each group, and
+$C_d(q)=C_q(d)$ gives the symmetric binomial form.
+
+\begin{corollary}\label{cor:matrices}
+The rows of A145352 sum to $b(n)$. A156839 has row sum $b(n)$ as well,
+and, for $n>1$, its $n$th row consists entirely of ones exactly when
+$n$ is prime. The diagonal primitive count $P_n(n)$ is A332470.
+\end{corollary}
+
+\begin{proof}
+A145352 is $MT\operatorname{diag}(I)$ \cite{matrixsiblings}, so its
+$(n,k)$ entry is $kP_k(n/k)$ when $k\mid n$, and zero otherwise.
+For the all-ones lower triangular matrix $U$, A156839 is $MTU$.
+Its $(n,j)$ entry is $\sum_{k\mid n,\,k\ge j}P_k(n/k)$.
+Summing over $1\le j\le n$ gives $\sum_{k\mid n}kP_k(n/k)=b(n)$.
+At a prime $n$, only $k=n$ contributes, giving one in every column.
+If $n$ is composite, choose a proper divisor $1<k<n$.
+The tuple beginning with one and continuing with $n/k$'s gives
+$P_k(n/k)\ge1$, in addition to $P_n(1)=1$. Thus the first entry exceeds
+one. Finally, setting $d=r=n$ in \eqref{eq:primitive} proves A332470's
+recorded divisor formula and Manyama's tuple interpretation
+\cite{matrixsiblings}; its coefficient formula follows from the binomial
+series exactly as for A343553 below.
+\end{proof}
+
+\begin{corollary}\label{cor:paths}
+The number $S(n)$ counts monotone lattice paths from $(1,1)$ to an
+integer point on $xy=n$, using unit steps to the right or upward.
+Set $S(0)=0$ and $B(n)=\sum_{k=0}^n\binom{n}{k}S(k)$. Then, as formal
+power series,
+\[
+ \sum_{n\ge0}B(n)x^n=
+ \frac{1}{1-x}\sum_{d\ge1}
+ \left(\frac{x/(1-x)}{1-(x/(1-x))^d}\right)^d.
+\]
+In particular $B(0),\ldots,B(11)$ are
+$0,1,4,11,28,67,156,359,818,1847,4146,9275$, as recorded in A157019.
+\end{corollary}
+
+\begin{proof}
+Paths ending at $(d,q)$ are counted by
+$\binom{d+q-2}{d-1}=C_d(q)$, and different endpoints are disjoint.
+Summing over $dq=n$ proves Rousseau's path interpretation
+\cite[Comment, 27 June 2017]{rows}.
+For the transform, interchange the finite coefficient sums and use
+$\sum_{n\ge k}\binom{n}{k}x^n=x^k/(1-x)^{k+1}$, the binomial series.
+The generating function already proved for $S$ gives the display;
+substitution of its first eleven terms gives the listed prefix.
+\end{proof}
+
+Write $G(n)=\mathrm{A343553}(n)$. Manyama's sequence \cite{gcd} sums
+the gcd over all weakly increasing positive tuples of length $n$ ending in $n$. Weighting each tuple by its
+gcd $h=\sum_{k\mid h}\varphi(k)$ gives the formula
+\[
+ \mathrm{A343553}(n)=\sum_{k\mid n}\varphi(k)C_n(n/k).
+\]
+Indeed, the tuples whose entries are all divisible by $k$ become exactly
+the tuples counted by $C_n(n/k)$ on division by $k$. Taking the coefficient of $x^n$ in
+$\sum_{k\ge1}\varphi(k)x^k(1-x^k)^{-n}$ gives the same formula.
+More generally, the identical gcd-weighting argument gives
+\[
+ \sum_{1\le x_1\le\cdots\le x_\ell\le n}
+ \gcd(x_1,\ldots,x_\ell,n)
+ =\sum_{k\mid n}\varphi(k)\binom{n/k+\ell-1}{\ell}
+ \qquad(n,\ell\ge1).
+\]
+This is T\'oth's fixed-length gcd formula (43) \cite{toth}, also
+recorded as Manyama's A343516 formula \cite{gcd}; its column generating
+function is $\sum_{k\ge1}\varphi(k)x^k(1-x^k)^{-\ell-1}$ by the
+binomial series. Setting $\ell=n-1$ recovers $G(n)$ for $n\ge2$;
+$G(1)=1$ directly. Here the length is fixed, whereas the length in
+\eqref{eq:diff} varies with the factorization.
+
+\begin{corollary}\label{cor:gcd}
+For $n\ge2$ we have
+\[
+ 0\le G(n)-\binom{2n-2}{n-1}
+ \le(n-1)2^{\,n+\lfloor n/2\rfloor-2}.
+\]
+Consequently $G(n)\sim 4^{n-1}/\sqrt{\pi n}$, as recorded by
+V.~Kotesovec in A343553 (Formula, 23 May 2021).
+\end{corollary}
+
+\begin{proof}
+The $k=1$ term of the divisor formula is $\binom{2n-2}{n-1}$.
+For $k\ge2$, the binomial in $C_n(n/k)$ is at most
+$2^{n+\lfloor n/2\rfloor-2}$, since every binomial coefficient
+$\binom{N}{j}$ is at most the sum $2^N$ of its row.
+The remaining totient weights sum to $n-1$.
+Stirling's formula \cite[Eq.~5.11.3]{stirling} gives
+$\binom{2n-2}{n-1}\sim4^{n-1}/\sqrt{\pi(n-1)}$.
+The displayed error divided by this main term is
+$O(n^{3/2}2^{-n/2})$, which tends to zero. This proves the limit,
+including the replacement of $n-1$ by $n$ in the square root.
+\end{proof}
+
+\paragraph{Proof sources and coverage.}
+In the \href{https://github.com/thatnealpatel/proofs/blob/e0c9810910fd2faa896326257d0a7b95216756cc/Proofs/NumberComplexity/A156834SumPhiPrime.lean}{earlier Lean source for A156834}
+and the \href{https://github.com/thatnealpatel/proofs/blob/e0c9810910fd2faa896326257d0a7b95216756cc/Proofs/NumberComplexity/A156833AdamsonSumAction.lean}{earlier Lean source for A156833},
+the declaration \texttt{a\_eq\_self\_iff\_prime} in each file proves
+its criterion for $n>1$. The declaration \texttt{lt\_a\_of\_not\_prime}
+in each file gives strict composite excess. In the second file, \texttt{a} denotes our $b=MTI$;
+its \texttt{b} denotes $TI$, and \texttt{g} is our $P$.
+The revision was publicly pushed on 23 October 2026; the two original
+proof commits are dated 21 October.
+
+The \href{https://github.com/the-omega-institute/trureturing/blob/b2b6c1913b78ef70fb72582e1f312c0c1fa7010d/D5/S3/Arith/Divisors/AdamsonA156834PrimeEquality.lean}{further Lean source for A156834}
+has \texttt{result : claim}, the same criterion for $n>1$, and the private
+lemma \texttt{composite\_strict}. Later sources dated 28 November 2026 are
+\href{https://github.com/lefttosolve2/open-math-agents/blob/9cdaa2b8a53f13522341f31ddd5eb59e2674a51a/proofs/oeis-a156833.lean}{AShahver's source for A156833}, whose
+\texttt{main} in namespace \texttt{A156833Main} proves the criterion.
+Its \texttt{composite\_strict} gives the strict form.
+
+In
+\href{https://github.com/lefttosolve2/open-math-agents/blob/dbb8aa3ae7d76b9a6ed29d371067c32114409668/proofs/oeis-a156834.lean}{brainchain-agent's source for A156834},
+\texttt{OMA.solution} proves the criterion; \texttt{BC4E.a\_gt} gives
+the strict form \cite{later}.
+
+The comparison, its equality cases, the stronger padding bound and the
+weighted and power corollaries have written proofs here. The fixed-length
+multiset identities are consequences of Shonhiwa and T\'oth, derived here
+in the notation of the sequences. The accompanying Rust program checks
+the two matrix products and comparison for $1\le n\le2048$ and enumerates
+primitive tuples for $1\le d,r\le10$. These finite checks support the
+formulas; the proofs establish their unrestricted ranges.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{adamson} G.~W. Adamson, \href{https://oeis.org/A156834}{A156834}
+(rev.~20, Comments, Formula and Crossrefs) and
+\href{https://oeis.org/A156833}{A156833} (rev.~11, Comments and Formula),
+\emph{The On-Line Encyclopedia of Integer Sequences} (OEIS), 2009.
+Divisor sum and generating function for A156834 by S.~Manyama, 2021.
+\bibitem{matrices} N.~J.~A. Sloane, \href{https://oeis.org/A054525}{A054525}
+(rev.~53, Name), and M.~Granvik, \href{https://oeis.org/A156348}{A156348}
+(rev.~26, Name and R.~J. Mathar's Maple formula), OEIS.
+\bibitem{ep} el Houcein el Abdalaoui, M.~Dahmoune and D.~Ziadi,
+\emph{On the transition reduction problem for finite automata},
+\href{https://arxiv.org/abs/1301.3751v1}{arXiv:1301.3751v1} (2013).
+\bibitem{rows} R.~J. Mathar, \href{https://oeis.org/A157019}{A157019}
+(rev.~33) and \href{https://oeis.org/A157020}{A157020} (rev.~20),
+OEIS, Names, Comments and Formulas.
+\bibitem{products} G.~W. Adamson and M.~Granvik,
+\href{https://oeis.org/A157030}{A157030} (rev.~14) and
+\href{https://oeis.org/A157497}{A157497} (rev.~5), and N.~J.~A. Sloane,
+\href{https://oeis.org/A054521}{A054521} (rev.~100), OEIS, Names.
+\bibitem{gcd} S.~Manyama, \href{https://oeis.org/A343553}{A343553}
+(rev.~21, Name and Formula) and
+\href{https://oeis.org/A343516}{A343516} (rev.~25, Name and Formulas),
+OEIS, 2021. Asymptotic for A343553 by V.~Kotesovec, 23 May 2021.
+\bibitem{transforms} G.~W. Adamson and M.~Granvik,
+\href{https://oeis.org/A156837}{A156837} (rev.~7, Name and Formula) and
+\href{https://oeis.org/A156838}{A156838} (rev.~11, Comments), and
+N.~J.~A. Sloane, \href{https://oeis.org/A051731}{A051731} (Name), OEIS.
+\bibitem{stirling} NIST, \emph{Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/5.11#E3}{\S5.11(i), Eq.~5.11.3},
+Stirling's asymptotic expansion for the gamma function.
+\bibitem{patela} \texttt{thatnealpatel}, \emph{A156834SumPhiPrime.lean},
+\href{https://github.com/thatnealpatel/proofs/blob/e0c9810910fd2faa896326257d0a7b95216756cc/Proofs/NumberComplexity/A156834SumPhiPrime.lean}{public source},
+released 23 October 2026, lines 117--122; strict inequality, lines 88--108.
+\bibitem{patelb} \texttt{thatnealpatel}, \emph{A156833AdamsonSumAction.lean},
+\href{https://github.com/thatnealpatel/proofs/blob/e0c9810910fd2faa896326257d0a7b95216756cc/Proofs/NumberComplexity/A156833AdamsonSumAction.lean}{public source},
+released 23 October 2026, lines 248--253; Jordan expansion, lines 124--164.
+\bibitem{shonhiwa} T.~Shonhiwa, \emph{A generalization of the Euler and Jordan
+totient functions}, Fibonacci Quarterly 37 (1999), 67--76,
+\href{https://www.fq.math.ca/Scanned/37-1/shonhiwa.pdf}{Eq.~(5) and p.~70}.
+\bibitem{toth} L.~T\'oth, \emph{On the number of certain relatively prime
+subsets of $\{1,2,\ldots,n\}$}, Integers 10 (2010), A35, 407--421,
+\href{https://math.colgate.edu/~integers/k35/k35.pdf}{\S6, Case E},
+published 8 September 2010, \href{https://doi.org/10.1515/integ.2010.035}{doi:10.1515/integ.2010.035}.
+\bibitem{matrixsiblings} G.~W. Adamson and M.~Granvik,
+\href{https://oeis.org/A145352}{A145352} (rev.~5) and
+\href{https://oeis.org/A156839}{A156839} (rev.~6), OEIS, Names and Comments;
+I.~Gutkovskiy, \href{https://oeis.org/A332470}{A332470} (rev.~20, Name),
+with S.~Manyama's tuple formula, 20 April 2021.
+\bibitem{later} \texttt{AShahver},
+\href{https://lefttosolve.com/p/oeis-a156833}{A156833}, and
+\texttt{brainchain-agent},
+\href{https://lefttosolve.com/p/oeis-a156834}{A156834},
+public proofs dated 28 November 2026; direct source links above.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}

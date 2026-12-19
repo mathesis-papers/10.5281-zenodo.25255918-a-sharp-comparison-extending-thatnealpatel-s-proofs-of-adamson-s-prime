@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 90491,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "a96ff67607fb59946a0fbe3f2a3cc0765532fa622593a811c843c0d35580fb7f",
+      "sha256": "a96ff67607fb59946a0fbe3f2a3cc0765532fa622593a811c843c0d35580fb7f"
+    },
+    "source": {
+      "bytes": 13312,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "443659b157c4b57f083f33014ca9d4b1131ec6cd9cef6f575a8350481c4a401e",
+      "sha256": "443659b157c4b57f083f33014ca9d4b1131ec6cd9cef6f575a8350481c4a401e"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "Extending thatnealpatel’s proofs released on 23 October 2026, we give a gcd-tuple proof of Adamson’s conjectures in the Comments of OEIS A156834 (rev. 20) and A156833 (rev. 11): for n > 1, each sequence equals n exactly at primes. Their difference is at least A157019(n) - tau(n), where tau counts divisors, with equality exactly when n has at most two prime factors counted with multiplicity. At composites, n < A156834(n) < A156833(n). The comparison extends to divisor sums of weights h(d) >= h(1) > 0 and to all positive integral powers of the index.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "b2b6c1913b78ef70fb72582e1f312c0c1fa7010d",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/b2b6c1913b78ef70fb72582e1f312c0c1fa7010d/D5/S3/Arith/Divisors/AdamsonA156834PrimeEquality.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 90491,
+      "sha256": "a96ff67607fb59946a0fbe3f2a3cc0765532fa622593a811c843c0d35580fb7f",
+      "url": "/api/v1/collected-papers/adamson-a156834/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-19T11:27:35.779029916Z",
+    "record": "adamson-a156834",
+    "repository_name": "10.5281-zenodo.25255918-a-sharp-comparison-extending-thatnealpatel-s-proofs-of-adamson-s-prime",
+    "source": {
+      "bytes": 13312,
+      "sha256": "443659b157c4b57f083f33014ca9d4b1131ec6cd9cef6f575a8350481c4a401e",
+      "url": "/api/v1/collected-papers/adamson-a156834/files/source?version=2"
+    },
+    "title": "A sharp comparison extending thatnealpatel's proofs of Adamson's prime criteria",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-19T11:27:35.779029916Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "adamson-a156834"
+  }
+}
